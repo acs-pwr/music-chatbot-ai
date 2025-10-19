@@ -1,0 +1,27 @@
+{
+  "name": "music-chatbot",
+  "version": "1.0.0",
+  "description": "API chatbot musik berbasis Gemini AI dengan dataset Kaggle",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["chatbot", "music", "gemini", "ai", "api"],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^6.1.5",
+    "dotenv": "^16.3.1",
+    "@google/generative-ai": "^0.1.3",
+    "csv-parser": "^3.0.0",
+    "node-cache": "^5.1.2",
+    "axios": "^1.6.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
