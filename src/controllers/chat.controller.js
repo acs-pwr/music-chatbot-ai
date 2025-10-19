@@ -57,7 +57,13 @@ class ChatController {
           const musicContext = musicDataService.getMusicContext(message);
           responseTimer.stage(requestId, 'context_prepared');
           
-          response = await llmService.generateResponse(message, musicContext.context);
+          try {
+            response = await llmService.generateResponse(message, musicContext.context);
+          } catch (llmError) {
+            // Fallback to simple music response if Gemini fails
+            console.warn(`[CHAT] Gemini API failed, using fallback response: ${llmError.message}`);
+            response = this._generateFallbackMusicResponse(message, musicContext);
+          }
         }
 
         // Cache the response
@@ -102,6 +108,7 @@ class ChatController {
       const stats = {
         status: 'healthy',
         timestamp: new Date().toISOString(),
+        model_info: llmService.getModelInfo(),
         cache_stats: cacheService.getStats(),
         music_data: {
           loaded: musicDataService.isLoaded,
@@ -194,6 +201,38 @@ class ChatController {
   // Generate unique request ID
   _generateRequestId() {
     return `req_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+  }
+
+  // Fallback music response when Gemini API is not available
+  _generateFallbackMusicResponse(message, musicContext) {
+    const { results } = musicContext;
+    
+    if (results && results.length > 0) {
+      let response = "🎵 Here are some music recommendations based on your query:\n\n";
+      
+      results.slice(0, 3).forEach((song, index) => {
+        response += `${index + 1}. **${song.title}** by ${song.artist}\n`;
+        response += `   Genre: ${song.genre} | Year: ${song.year}\n`;
+        if (song.views) {
+          response += `   Views: ${song.views}\n`;
+        }
+        response += "\n";
+      });
+      
+      response += "💡 **Tip**: Get a valid Gemini API key at https://ai.google.dev/ for more detailed AI-powered music recommendations and insights!";
+      
+      return {
+        text: response,
+        tokensUsed: null,
+        context: musicContext.context
+      };
+    } else {
+      return {
+        text: "🎵 I'd love to help you with music recommendations! Unfortunately, I need a valid Gemini API key to provide detailed responses. You can get one free at https://ai.google.dev/\n\nIn the meantime, try using our music search endpoints:\n- /api/music/search?query=your_search\n- /api/music/popular",
+        tokensUsed: null,
+        context: null
+      };
+    }
   }
 }
 

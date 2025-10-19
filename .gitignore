@@ -4,16 +4,6 @@ node_modules/
 # Environment variables
 .env
 
-# Test and development files
-performance-test.js
-quick-test.js
-test-api.js
-test-page.html
-USAGE.md
-
-# GitHub folder
-.github/
-
 # Logs
 logs
 *.log
@@ -49,11 +39,11 @@ jspm_packages/
 # Yarn Integrity file
 .yarn-integrity
 
-# dotenv environment variables file
-.env
-
 # next.js build output
 .next
+
+# Docker volumes and data
+docker-volumes/
 
 # OS generated files
 .DS_Store
@@ -63,3 +53,27 @@ jspm_packages/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Development and testing files (cleaned up)
+test-*.js
+*-test.js
+*.test.js
+performance-test.js
+quick-test.js
+check-config.js
+setup-helper.bat
+simple-server.js
+test-api.js
+test-page.html
+
+# Documentation not needed in production
+USAGE.md
+API-KEY-SETUP.md
+UPGRADE-SUMMARY.md
+DOCKER.md
+docker-run.bat
+docker-run.sh
+.env.docker
+
+# GitHub folder
+.github/

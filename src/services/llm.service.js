@@ -4,7 +4,8 @@ const musicDataService = require('./musicdata.service');
 class LLMService {
   constructor() {
     this.model = geminiConfig.getModel();
-    this.generationConfig = geminiConfig.getGenerationConfig();
+    this.generationConfig = geminiConfig.getMusicChatConfig(); // Use optimized config for music
+    this.modelInfo = geminiConfig.getModelInfo();
   }
 
   // Generate response dengan music context
@@ -35,26 +36,27 @@ class LLMService {
     }
   }
 
-  // Build prompt dengan music context
+  // Build prompt dengan music context - optimized for Gemini 2.5 Flash
   _buildPrompt(userQuery, musicContext) {
-    return `You are a knowledgeable music assistant with access to trending music data. 
-You help users discover music, answer questions about songs, artists, and provide recommendations.
+    return `You are an AI music assistant powered by Gemini 2.5 Flash, the latest and most advanced music recommendation AI. You have access to real-time trending music data and can provide highly personalized, intelligent music suggestions.
 
-CURRENT TRENDING MUSIC CONTEXT:
+CURRENT MUSIC CONTEXT:
 ${musicContext}
 
-USER QUERY: ${userQuery}
+USER QUERY: "${userQuery}"
 
-Guidelines:
-- Use the provided music context when relevant to the user's query
-- Provide specific song recommendations with artist names and years
-- Be conversational and enthusiastic about music
-- If asking about a specific song/artist in the context, provide detailed information
-- If the query is not music-related, politely redirect to music topics
-- Keep responses informative but concise (max 3-4 paragraphs)
-- Include view counts and mood descriptions when relevant
+RESPONSE GUIDELINES:
+- Provide specific, actionable music recommendations with exact details
+- Include artist names, song titles, release years, and streaming platforms when available
+- Leverage the trending music data to give current, highly relevant suggestions
+- Be enthusiastic, knowledgeable, and conversational about music
+- If query isn't music-related, redirect gently to music topics with suggestions
+- Keep responses concise but comprehensive (2-3 well-structured paragraphs)
+- Include streaming hints, view counts, chart positions, and mood descriptions when relevant
+- Consider user preferences, current trends, and cultural context
+- Provide context about why these songs are recommended
 
-Respond in a helpful, engaging way:`;
+Respond with engaging, expert-level music insights and recommendations:`;
   }
 
   // Generate simple greeting/fallback responses
@@ -82,6 +84,11 @@ Respond in a helpful, engaging way:`;
 
     const queryLower = query.toLowerCase();
     return musicKeywords.some(keyword => queryLower.includes(keyword));
+  }
+
+  // Get model information
+  getModelInfo() {
+    return this.modelInfo;
   }
 }
 
